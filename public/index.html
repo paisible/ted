@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0c0a09" />
+  <title>Ted — the What If party game</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main id="app">
+    <!-- ============ SETUP SCREEN ============ -->
+    <section id="screen-setup" class="screen">
+      <header class="brand">
+        <h1>Ted</h1>
+        <p class="tagline">The "What If" party game.</p>
+      </header>
+
+      <form id="setup-form">
+        <label class="field">
+          <span>Players (one per line, 3–8)</span>
+          <textarea id="players" rows="6" placeholder="Greg&#10;Dad&#10;Mum&#10;Sister"></textarea>
+        </label>
+
+        <label class="field">
+          <span>Mode</span>
+          <select id="mode">
+            <option value="history">History — what if events had gone differently</option>
+            <option value="romance">Romance — what if you'd met someone else</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Hint (optional)</span>
+          <input id="hint" type="text" placeholder="e.g. 20th century, French history, sci‑fi tech" />
+        </label>
+
+        <label class="field">
+          <span>Language</span>
+          <select id="language">
+            <option value="English" selected>English</option>
+            <option value="French">Français</option>
+            <option value="Spanish">Español</option>
+            <option value="Italian">Italiano</option>
+            <option value="German">Deutsch</option>
+            <option value="Portuguese">Português</option>
+          </select>
+        </label>
+
+        <button type="submit" class="btn-primary">Start the game</button>
+      </form>
+
+      <p class="footnote">Pass the phone around. Honor system: only the Defender looks at the twists.</p>
+    </section>
+
+    <!-- ============ ROUND SCREENS ============ -->
+    <section id="screen-loading" class="screen hidden">
+      <div class="card centered">
+        <div class="spinner"></div>
+        <p>Generating round…</p>
+      </div>
+    </section>
+
+    <section id="screen-scenario" class="screen hidden">
+      <div class="scoreboard" id="scoreboard"></div>
+      <div class="card">
+        <p class="eyebrow">Round <span id="round-num">1</span> · Defender: <strong id="defender-name"></strong></p>
+        <h2 id="scenario-title"></h2>
+        <p class="year" id="scenario-year"></p>
+        <ul id="scenario-facts" class="facts"></ul>
+      </div>
+      <div class="actions">
+        <button id="btn-reveal-twists" class="btn-primary">Defender — tap to reveal twists</button>
+      </div>
+    </section>
+
+    <section id="screen-twists" class="screen hidden">
+      <div class="card defender-card">
+        <p class="eyebrow private">PRIVATE · For <strong id="defender-name-2"></strong> only</p>
+        <h3>Defend any (or all) of these:</h3>
+        <ol id="twists-list" class="twists"></ol>
+      </div>
+      <div class="actions">
+        <button id="btn-improv-done" class="btn-primary">Done — pass back to the table</button>
+        <button id="btn-skip-twists" class="btn-ghost">Skip · regenerate</button>
+      </div>
+    </section>
+
+    <section id="screen-score" class="screen hidden">
+      <div class="card">
+        <p class="eyebrow">How was the defence?</p>
+        <h3>Award points</h3>
+        <p class="hint">Tap a player to give them +1. Defender usually wins, but anyone can earn a point for a great heckle.</p>
+        <div id="score-buttons" class="score-buttons"></div>
+      </div>
+      <div class="actions">
+        <button id="btn-next-round" class="btn-primary">Next round →</button>
+        <button id="btn-end-game" class="btn-ghost">End game</button>
+      </div>
+    </section>
+
+    <section id="screen-end" class="screen hidden">
+      <div class="card centered">
+        <h2>🏆 Final score</h2>
+        <ul id="final-scores" class="final-scores"></ul>
+        <div class="actions">
+          <button id="btn-new-game" class="btn-primary">New game</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ERROR TOAST ============ -->
+    <div id="toast" class="toast hidden"></div>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
